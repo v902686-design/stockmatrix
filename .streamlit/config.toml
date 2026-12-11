@@ -1,0 +1,25 @@
+# No fixed "base": the app follows the visitor's system light/dark setting. The in-app switch (sidebar) overrides it.
+[theme]
+# One typeface for text, headings and numbers (Inter, with optical sizing); colours stay per light / dark below.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap"
+headingFontWeights = [700, 650, 600]
+baseFontSize = 15
+
+[theme.light]
+primaryColor = "#0F766E"
+backgroundColor = "#F6F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+
+[theme.dark]
+primaryColor = "#2DD4BF"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#121A2B"
+textColor = "#E6EDF7"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true

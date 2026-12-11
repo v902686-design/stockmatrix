@@ -1,0 +1,17 @@
+{
+ "status": "success",
+ "data": {
+  "company_profile": "BEML Limited is an India-based company, which operates under three business verticals, such as Defence and Aerospace, Mining and Construction, and Rail and Metro. Its Defence and Aerospace business manufactures and supplies defense ground support equipment, such as Tatra-based high mobility trucks, aircraft towing tractors, medium and heavy recovery vehicles, pontoon mainstream bridge systems, and others. Its Mining and Construction business, manufactures and supplies equipment, such as hydraulic excavators, bulldozers, wheel loaders, wheel dozers, dump trucks, motor graders, pipe layers, tire handlers, water sprinklers, and backhoe loaders for various user segments. Its Rail and Metro business, manufactures and supplies rail coaches, metro cars, alternating current electric multiple units (ACEMUs), overhead equipment (OHE) cars, steel and aluminum wagons for the rail and metro sector. It has four manufacturing complexes located in Bengaluru, Kolar Gold Fields, Mysuru, and Palakkad.",
+  "sector": "Aerospace & Defence",
+  "sector_market_cap_inr": {
+   "value": 17175.44,
+   "unit": "crore",
+   "formatted": "17,175.44 Cr"
+  },
+  "sector_market_cap_usd": {
+   "value": 1.91,
+   "unit": "billion",
+   "formatted": "$1.91B"
+  }
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "levels": {
+  "watch_pct": 45,
+  "buy_pct": 60,
+  "risk": "Moderate"
+ },
+ "cases": [
+  {
+   "chart": "Buy now",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": null,
+   "call": "BUY NOW",
+   "size_factor": 1
+  },
+  {
+   "chart": "Buy now",
+   "verdict": "ACCUMULATE",
+   "score": 70,
+   "holding": null,
+   "call": "BUY NOW",
+   "size_factor": 1
+  },
+  {
+   "chart": "Buy now",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": null,
+   "call": "BUY SMALL",
+   "size_factor": 0.5
+  },
+  {
+   "chart": "Buy now",
+   "verdict": "AVOID",
+   "score": 44.6,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Buy now",
+   "verdict": "INSUFFICIENT DATA",
+   "score": null,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Buy now",
+   "verdict": null,
+   "score": null,
+   "holding": null,
+   "call": "BUY NOW",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for the retest",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for the retest",
+   "verdict": "ACCUMULATE",
+   "score": 70,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for the retest",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 0.5
+  },
+  {
+   "chart": "Wait for the retest",
+   "verdict": "AVOID",
+   "score": 44.6,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for the retest",
+   "verdict": "INSUFFICIENT DATA",
+   "score": null,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for the retest",
+   "verdict": null,
+   "score": null,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "ACCUMULATE",
+   "score": 70,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 0.5
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "AVOID",
+   "score": 44.6,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "INSUFFICIENT DATA",
+   "score": null,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": null,
+   "score": null,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Do not buy at this price",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Do not buy at this price",
+   "verdict": "ACCUMULATE",
+   "score": 70,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Do not buy at this price",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy at this price",
+   "verdict": "AVOID",
+   "score": 44.6,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy at this price",
+   "verdict": "INSUFFICIENT DATA",
+   "score": null,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy at this price",
+   "verdict": null,
+   "score": null,
+   "holding": null,
+   "call": "WAIT FOR TRIGGER",
+   "size_factor": 1
+  },
+  {
+   "chart": "Do not buy now",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy now",
+   "verdict": "ACCUMULATE",
+   "score": 70,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy now",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy now",
+   "verdict": "AVOID",
+   "score": 44.6,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy now",
+   "verdict": "INSUFFICIENT DATA",
+   "score": null,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Do not buy now",
+   "verdict": null,
+   "score": null,
+   "holding": null,
+   "call": "NO TRADE",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": "Hold",
+   "call": "HOLD",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": "Hold",
+   "call": "HOLD, DO NOT ADD",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "AVOID",
+   "score": 30,
+   "holding": "Hold",
+   "call": "HOLD, DO NOT ADD",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": "Hold, do not add",
+   "call": "HOLD, DO NOT ADD",
+   "size_factor": 1
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": "Hold, do not add",
+   "call": "HOLD, DO NOT ADD",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "AVOID",
+   "score": 30,
+   "holding": "Hold, do not add",
+   "call": "HOLD, DO NOT ADD",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "BUY / ENTER",
+   "score": 66,
+   "holding": "Reduce or exit",
+   "call": "REDUCE OR EXIT",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "WATCH / WAIT",
+   "score": 50,
+   "holding": "Reduce or exit",
+   "call": "REDUCE OR EXIT",
+   "size_factor": 0
+  },
+  {
+   "chart": "Wait for a better entry",
+   "verdict": "AVOID",
+   "score": 30,
+   "holding": "Reduce or exit",
+   "call": "REDUCE OR EXIT",
+   "size_factor": 0
+  }
+ ]
+}

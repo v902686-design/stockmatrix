@@ -1,0 +1,273 @@
+{
+ "status": "success",
+ "data": {
+  "type": "consolidated",
+  "time_period": "yearly",
+  "units_in": "crore",
+  "income_statement": [
+   {
+    "category": "revenue",
+    "history": [
+     {
+      "value": 4379.97,
+      "period": "Mar 2026",
+      "change": "+8.26%"
+     },
+     {
+      "value": 4045.95,
+      "period": "Mar 2025",
+      "change": "-1.24%"
+     },
+     {
+      "value": 4096.56,
+      "period": "Mar 2024",
+      "change": "+4.44%"
+     },
+     {
+      "value": 3922.54,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "category": "operating_profit",
+    "history": [
+     {
+      "value": 199.56,
+      "period": "Mar 2026",
+      "change": "-50.57%"
+     },
+     {
+      "value": 403.76,
+      "period": "Mar 2025",
+      "change": "+5.8%"
+     },
+     {
+      "value": 381.62,
+      "period": "Mar 2024",
+      "change": "+37.42%"
+     },
+     {
+      "value": 277.71,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "category": "net_profit",
+    "history": [
+     {
+      "value": 141.36,
+      "period": "Mar 2026",
+      "change": "-51.68%"
+     },
+     {
+      "value": 292.52,
+      "period": "Mar 2025",
+      "change": "+3.82%"
+     },
+     {
+      "value": 281.77,
+      "period": "Mar 2024",
+      "change": "+78.46%"
+     },
+     {
+      "value": 157.89,
+      "period": "Mar 2023"
+     }
+    ]
+   }
+  ],
+  "full_statement": [
+   {
+    "particular": "Revenue",
+    "history": [
+     {
+      "value": 4350.53,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 4022.22,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 4054.32,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 3898.95,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "Other Income",
+    "history": [
+     {
+      "value": 29.44,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 23.73,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 42.24,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 23.59,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "Total Revenue",
+    "history": [
+     {
+      "value": 4379.97,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 4045.95,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 4096.56,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 3922.54,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "Total Expenses",
+    "history": [
+     {
+      "value": 4180.41,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 3642.19,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 3714.94,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 3644.83,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "Profit Before Tax",
+    "history": [
+     {
+      "value": 199.56,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 403.76,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 381.62,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 277.71,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "Tax",
+    "history": [
+     {
+      "value": 58.2,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 111.24,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 99.85,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 119.82,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "Profit After Tax",
+    "history": [
+     {
+      "value": 141.36,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 292.52,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 281.77,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 157.89,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "EPS - Basic",
+    "history": [
+     {
+      "value": 16.97,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 70.24,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 67.66,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 37.91,
+      "period": "Mar 2023"
+     }
+    ]
+   },
+   {
+    "particular": "EPS - Diluted",
+    "history": [
+     {
+      "value": 16.97,
+      "period": "Mar 2026"
+     },
+     {
+      "value": 70.24,
+      "period": "Mar 2025"
+     },
+     {
+      "value": 67.66,
+      "period": "Mar 2024"
+     },
+     {
+      "value": 37.91,
+      "period": "Mar 2023"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+# No fixed "base": the app follows the visitor's system light/dark setting. The in-app switch (sidebar) overrides it.
+[theme.light]
+primaryColor = "#0F766E"
+backgroundColor = "#F6F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+font = "sans serif"
+
+[theme.dark]
+primaryColor = "#2DD4BF"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#121A2B"
+textColor = "#E6EDF7"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true

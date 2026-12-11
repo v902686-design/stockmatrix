@@ -1,0 +1,145 @@
+//@version=5
+// HTHB: Higher Top, Higher Bottom structural-uptrend screener.
+// Run on Daily with pivots 5/5, and on Weekly with 3/3. A stock is "multi-timeframe aligned" when both are green.
+// Technical research for education only. Not investment advice. NOT yet tested in TradingView: paste, fix any compile message, then check against a chart by eye.
+indicator("HTHB Structural Uptrend", shorttitle="HTHB", overlay=true, max_bars_back=500)
+
+// ---------------------------------------------------------------- inputs
+lb          = input.int(5,    "Pivot bars left",                    minval=2)
+rb          = input.int(5,    "Pivot bars right (confirmation lag)", minval=2)
+minSwingAtr = input.float(1.5, "Minimum swing size (x ATR)",        step=0.25)
+volBrk      = input.float(1.5, "Breakout volume (x 20-bar average)", step=0.1)
+adxMin      = input.int(20,   "ADX minimum")
+rsiFloor    = input.int(45,   "RSI floor during pullbacks")
+maxRiskPct  = input.float(10.0, "Maximum risk to invalidation (%)")
+useWeekly   = input.bool(true, "Also require weekly structure (3/3 pivots)")
+
+// ---------------------------------------------------------------- indicators
+ema20  = ta.ema(close, 20)
+sma50  = ta.sma(close, 50)
+sma200 = ta.sma(close, 200)
+atr    = ta.atr(14)
+[diP, diM, adx] = ta.dmi(14, 14)
+rsi    = ta.rsi(close, 14)
+volAvg = ta.sma(volume, 20)
+lowRb  = ta.lowest(low, rb + 1)
+
+ph = ta.pivothigh(high, lb, rb)
+pl = ta.pivotlow(low,  lb, rb)
+
+// ---------------------------------------------------------------- swing state (H1,H2 = last two highs; L1,L2 = last two lows)
+var float h1 = na
+var float h2 = na
+var float l1 = na
+var float l2 = na
+var int   h2Bar = na
+var int   l2Bar = na
+var float curLow = na          // L3: lowest low since the latest confirmed swing high
+var float upVol  = na          // average volume of the last up-leg (L -> H)
+var float dnVol  = na          // average volume of the last pullback leg (H -> L)
+
+legAvg(int fromBar, int toBar) =>
+    float s = 0.0
+    int n = 0
+    for b = fromBar to toBar
+        s += volume[bar_index - b]
+        n += 1
+    n > 0 ? s / n : na
+
+// A swing only counts if it moved at least minSwingAtr x ATR from the opposite swing, so tiny wiggles are ignored.
+if not na(ph)
+    hiBar = bar_index - rb
+    if na(l2) or (ph - l2) >= minSwingAtr * atr
+        h1 := h2
+        h2 := ph
+        if not na(l2Bar) and l2Bar < hiBar
+            upVol := legAvg(l2Bar, hiBar)
+        h2Bar := hiBar
+        curLow := lowRb
+
+if not na(pl)
+    loBar = bar_index - rb
+    if na(h2) or (h2 - pl) >= minSwingAtr * atr
+        l1 := l2
+        l2 := pl
+        if not na(h2Bar) and h2Bar < loBar
+            dnVol := legAvg(h2Bar, loBar)
+        l2Bar := loBar
+        curLow := math.min(nz(curLow, low), low)
+
+curLow := na(curLow) ? low : math.min(curLow, low)
+
+// ---------------------------------------------------------------- weekly gate (simple swing logic on weekly bars)
+wkOk() =>
+    wph = ta.pivothigh(high, 3, 3)
+    wpl = ta.pivotlow(low, 3, 3)
+    var float wh1 = na
+    var float wh2 = na
+    var float wl1 = na
+    var float wl2 = na
+    if not na(wph)
+        wh1 := wh2
+        wh2 := wph
+    if not na(wpl)
+        wl1 := wl2
+        wl2 := wpl
+    wh2 > wh1 and wl2 > wl1 and close > ta.sma(close, 30)
+weeklyOk = useWeekly ? request.security(syminfo.tickerid, "W", wkOk(), lookahead=barmerge.lookahead_off) : true
+
+// ---------------------------------------------------------------- the rules
+c1 = h2 > h1                                   // higher top
+c2 = l2 > l1                                   // higher bottom
+c3 = curLow >= l2                               // the pullback low since the latest swing high has not broken the last higher bottom
+core = c1 and c2 and c3
+
+align  = close > ema20 and ema20 > sma50 and sma50 > sma200
+slope  = sma50 > sma50[20]
+trend  = align and slope
+
+accum    = not na(upVol) and not na(dnVol) and upVol > dnVol
+brk      = ta.crossover(close, h2) and volume >= volBrk * volAvg
+brkRecent = nz(ta.barssince(brk), 999) <= 10
+
+adxOk = adx >= adxMin
+rsiOk = ta.lowest(rsi, 20) >= rsiFloor
+
+stopL2 = l2 - 0.5 * atr                        // invalidation: just below the most recent higher bottom
+riskPct = (close - stopL2) / close * 100
+riskOk  = riskPct > 0 and riskPct <= maxRiskPct
+
+// 10-point trend-quality score: structure 3, trend 2, volume 2, momentum 2, risk 1
+score = (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0) + (align ? 1 : 0) + (slope ? 1 : 0) + (accum ? 1 : 0) + (brkRecent ? 1 : 0) + (adxOk ? 1 : 0) + (rsiOk ? 1 : 0) + (riskOk ? 1 : 0)
+
+isHTHB = core and trend and accum and adxOk and rsiOk and riskOk and weeklyOk
+
+// ---------------------------------------------------------------- display
+plot(h2,     "H2 resistance",         color=color.new(color.orange, 20), style=plot.style_stepline, linewidth=1)
+plot(l2,     "L2 support",            color=color.new(color.green, 20),  style=plot.style_stepline, linewidth=1)
+plot(stopL2, "Invalidation (L2 - 0.5 ATR)", color=color.new(color.red, 30), style=plot.style_stepline, linewidth=1)
+plotshape(isHTHB and not isHTHB[1], "HTHB confirmed", location=location.belowbar, color=color.green, style=shape.triangleup, size=size.small)
+plotshape(brk, "Breakout above H2 on volume", location=location.abovebar, color=color.blue, style=shape.diamond, size=size.tiny)
+
+// Values a screener can read
+plot(isHTHB ? 1 : 0, "HTHB flag",    display=display.data_window)
+plot(score,          "Trend score",  display=display.data_window)
+plot(riskPct,        "Risk to stop %", display=display.data_window)
+
+var table t = table.new(position.top_right, 2, 7, border_width=1)
+if barstate.islast
+    table.cell(t, 0, 0, "HTHB score", text_color=color.white, bgcolor=color.gray)
+    table.cell(t, 1, 0, str.tostring(score) + " / 10", text_color=color.white, bgcolor=score >= 8 ? color.green : score >= 5 ? color.orange : color.red)
+    table.cell(t, 0, 1, "H1 -> H2")
+    table.cell(t, 1, 1, str.tostring(h1, "#.##") + " -> " + str.tostring(h2, "#.##"))
+    table.cell(t, 0, 2, "L1 -> L2")
+    table.cell(t, 1, 2, str.tostring(l1, "#.##") + " -> " + str.tostring(l2, "#.##"))
+    table.cell(t, 0, 3, "Pullback low (L3)")
+    table.cell(t, 1, 3, str.tostring(curLow, "#.##"))
+    table.cell(t, 0, 4, "Up vs pullback volume")
+    table.cell(t, 1, 4, na(upVol) or na(dnVol) ? "n/a" : str.tostring(upVol / dnVol, "#.00") + "x")
+    table.cell(t, 0, 5, "Risk to stop")
+    table.cell(t, 1, 5, str.tostring(riskPct, "#.0") + "%")
+    table.cell(t, 0, 6, "Weekly structure")
+    table.cell(t, 1, 6, weeklyOk ? "OK" : "No")
+
+alertcondition(isHTHB and not isHTHB[1], "HTHB confirmed", "Higher Top Higher Bottom uptrend confirmed")
+alertcondition(brk and core, "HTHB breakout", "Breakout above H2 on volume inside an HTHB structure")

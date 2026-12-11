@@ -1,0 +1,110 @@
+{
+ "status": "success",
+ "data": [
+  {
+   "category": "promoters",
+   "history": [
+    {
+     "value": 54.03,
+     "period": "Sep 2026"
+    },
+    {
+     "value": 54.03,
+     "period": "Jun 2026"
+    },
+    {
+     "value": 54.03,
+     "period": "Mar 2026"
+    },
+    {
+     "value": 54.03,
+     "period": "Dec 2025"
+    }
+   ]
+  },
+  {
+   "category": "fii",
+   "history": [
+    {
+     "value": 5.26,
+     "period": "Sep 2026"
+    },
+    {
+     "value": 5.48,
+     "period": "Jun 2026"
+    },
+    {
+     "value": 5.59,
+     "period": "Mar 2026"
+    },
+    {
+     "value": 5.51,
+     "period": "Dec 2025"
+    }
+   ]
+  },
+  {
+   "category": "other_dii",
+   "history": [
+    {
+     "value": 3.33,
+     "period": "Sep 2026"
+    },
+    {
+     "value": 1.47,
+     "period": "Jun 2026"
+    },
+    {
+     "value": 1.16,
+     "period": "Mar 2026"
+    },
+    {
+     "value": 1.13,
+     "period": "Dec 2025"
+    }
+   ]
+  },
+  {
+   "category": "retail_and_other",
+   "history": [
+    {
+     "value": 19.19,
+     "period": "Sep 2026"
+    },
+    {
+     "value": 21.1,
+     "period": "Jun 2026"
+    },
+    {
+     "value": 21.67,
+     "period": "Mar 2026"
+    },
+    {
+     "value": 22.08,
+     "period": "Dec 2025"
+    }
+   ]
+  },
+  {
+   "category": "mutual_funds",
+   "history": [
+    {
+     "value": 18.19,
+     "period": "Sep 2026"
+    },
+    {
+     "value": 17.92,
+     "period": "Jun 2026"
+    },
+    {
+     "value": 17.55,
+     "period": "Mar 2026"
+    },
+    {
+     "value": 17.25,
+     "period": "Dec 2025"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "status": "success",
+ "data": {
+  "type": "consolidated",
+  "time_period": "quarterly",
+  "units_in": "crore",
+  "income_statement": [
+   {
+    "category": "revenue",
+    "history": [
+     {
+      "value": 1197.66,
+      "period": "Sep 2026",
+      "change": "+45.84%"
+     },
+     {
+      "value": 821.19,
+      "period": "Jun 2026",
+      "change": "-54.48%"
+     },
+     {
+      "value": 1804.14,
+      "period": "Mar 2026",
+      "change": "+65.95%"
+     },
+     {
+      "value": 1087.13,
+      "period": "Dec 2025"
+     }
+    ]
+   },
+   {
+    "category": "operating_profit",
+    "history": [
+     {
+      "value": 47.3,
+      "period": "Sep 2026",
+      "change": "+240.31%"
+     },
+     {
+      "value": -33.71,
+      "period": "Jun 2026",
+      "change": "-113.76%"
+     },
+     {
+      "value": 244.95,
+      "period": "Mar 2026",
+      "change": "+1063.99%"
+     },
+     {
+      "value": -25.41,
+      "period": "Dec 2025"
+     }
+    ]
+   },
+   {
+    "category": "net_profit",
+    "history": [
+     {
+      "value": 32.93,
+      "period": "Sep 2026",
+      "change": "+221.92%"
+     },
+     {
+      "value": -27.01,
+      "period": "Jun 2026",
+      "change": "-115.02%"
+     },
+     {
+      "value": 179.82,
+      "period": "Mar 2026",
+      "change": "+903.49%"
+     },
+     {
+      "value": -22.38,
+      "period": "Dec 2025"
+     }
+    ]
+   }
+  ],
+  "full_statement": null
+ }
+}

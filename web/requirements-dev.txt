@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8
+pandas-ta>=0.4.71b0; python_version >= '3.12'   # optional: tests cross-check our indicators against it

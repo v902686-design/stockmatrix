@@ -1,0 +1,40 @@
+{
+ "status": "success",
+ "data": [
+  {
+   "name": "P/E",
+   "company_value": "105.16",
+   "sector_value": "53.99"
+  },
+  {
+   "name": "P/B",
+   "company_value": "5.98",
+   "sector_value": "9.38"
+  },
+  {
+   "name": "ROA",
+   "company_value": "2.26%",
+   "sector_value": "7.45%"
+  },
+  {
+   "name": "ROE",
+   "company_value": "5.69%",
+   "sector_value": "11.19%"
+  },
+  {
+   "name": "ROCE",
+   "company_value": "6.37%",
+   "sector_value": "14.6%"
+  },
+  {
+   "name": "Quick Ratio",
+   "company_value": "1.2",
+   "sector_value": "2.12"
+  },
+  {
+   "name": "EV/EBITDA",
+   "company_value": "47.01",
+   "sector_value": "56.88"
+  }
+ ]
+}
