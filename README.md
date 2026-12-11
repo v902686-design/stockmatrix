@@ -349,3 +349,4 @@ Every stock where the entry plan's five pre-buy questions are all yes after the 
 - Clicking a symbol opens its Trade Planner, where the set-up score and the trade call give the rest of the picture.
 
 The first market scan after this update rescans every company once, because older stored records have no checklist. After that it runs at its usual pace.
+# stockmatrix
