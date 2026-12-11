@@ -1,6 +1,41 @@
-__pycache__/
-.pytest_cache/
+# Secrets and local config
 .env
-data/
-*.pyc
+.env.*
+!.env.example
 .streamlit/secrets.toml
+**/.streamlit/secrets.toml
+*.pem
+*.key
+*token*.json
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Data, caches, databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+cache/
+.cache/
+
+# Node / web build
+node_modules/
+dist/
+*.log
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
