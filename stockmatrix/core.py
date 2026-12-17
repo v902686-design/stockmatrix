@@ -1045,17 +1045,19 @@ def fetch_pe_history(soup, basis, days=3650, fresh=False):
             kind = "blocked" if r.status_code in (401, 403, 429) else "layout" if r.status_code == 404 else "network"
             sourcehealth.fail("screener_pe", kind, f"HTTP {r.status_code}" + (" (the chart address changed)" if r.status_code == 404 else ""), f"chart/{wid}")
             return None
-        pts = []
+        pts, found = [], False
         for d in r.json().get("datasets", []):
             m = str(d.get("metric", "")).lower()
             if "earning" in m and "median" not in m:
+                found = True
                 pts = [(str(v[0])[:10], float(v[1])) for v in d.get("values", []) if len(v) > 1 and v[1] not in (None, "")]
         vals = sorted(p for _, p in pts if p > 0)
         if len(vals) < 100:
-            if not pts:
+            if not found:                                           # the reply no longer carries the series at all: the site changed
                 sourcehealth.fail("screener_pe", "layout", "chart reply has no 'Price to Earning' dataset", f"chart/{wid}")
-            else:
-                _pe_cache_set(ids[0], basis, days, None)            # too little history: no point asking again for a few days
+            else:                                                   # the series is there but short or empty (loss-making or newly listed):
+                sourcehealth.ok("screener_pe")                      # a fact about this company, not a site change
+                _pe_cache_set(ids[0], basis, days, None)            # no point asking again for a few days
             return None
         sourcehealth.ok("screener_pe")
         yrs = None

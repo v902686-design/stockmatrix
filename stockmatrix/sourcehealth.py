@@ -97,15 +97,19 @@ def _save(src, s, now, force=False):
         pass
 
 
-def ok(src, now=None):
-    """A fetch from `src` worked."""
+def ok(src, now=None, full=False):
+    """A fetch from `src` worked.  full=True (the daily check passed on the known-good companies) also clears layout failures."""
     now = now or time.time()
     recovered = None
     with _lock:
         s = _st(src)
         s["last_ok"] = now
-        for k in ("network", "blocked", "empty"):          # a success clears the passing kinds; layout failures stay (they may hit only some pages)
+        for k in ("network", "blocked", "empty") + (("layout",) if full else ()):   # one good page does not clear layout failures (they may hit only some pages)
             s["fails"].pop(k, None)
+        for k in list(s["fails"]):                          # failures older than WINDOW are forgotten, so they cannot hold a source in 'failing' forever
+            s["fails"][k] = [t for t in s["fails"][k] if now - t < WINDOW]
+            if not s["fails"][k]:
+                del s["fails"][k]
         if s["status"] == "failing" and not s["fails"]:
             recovered = dict(s)
             s.update(status="ok", alerted_at=None, alert_kind=None, ticket=None)
@@ -173,12 +177,15 @@ def _alert(src, kind, s):
 def _recovered(src, s):
     label = SOURCES.get(src, (src,))[0]
     c = _cache()
-    if c is not None and s.get("ticket"):
-        try:
-            inbox.of(c).set_status(s["ticket"], "resolved")
+    if c is not None:
+        try:                                               # every open ticket of this source, not only the latest one
+            inb = inbox.of(c)
+            ids = {t["id"] for t in inb.list("open", "data", limit=500)[0] if t.get("where") == src}
+            for tid in ids | ({s["ticket"]} if s.get("ticket") else set()):
+                inb.set_status(tid, "resolved")
         except Exception:
             pass
-    notify.send(f"Recovered: {label}", f"{label} is working again. The open inbox ticket was resolved.")
+    notify.send(f"Recovered: {label}", f"{label} is working again. The open inbox tickets were resolved.")
 
 
 def status():
@@ -196,9 +203,10 @@ def status():
 
 
 # --------------------------------------------------------------------------------------------- what a good screener page has
-NEED_PAGE = [("top", "Market Cap", "headline ratios (#top-ratios)"), ("pl", None, "profit and loss table (#profit-loss)"),
-             ("bs", None, "balance sheet table (#balance-sheet)"), ("q", None, "quarterly results table (#quarters)")]
-NEED_STRICT = NEED_PAGE + [("cf", None, "cash flow table (#cash-flow)"), ("ratios", None, "ratios table (#ratios)"),
+# Checked on every live page: only parts every listed company has.  Quarterly results and the balance sheet are missing for some companies
+# (no consolidated quarterly filing, recent listings), so they are checked strictly on the known-good companies of the daily check instead.
+NEED_PAGE = [("top", "Market Cap", "headline ratios (#top-ratios)"), ("pl", None, "profit and loss table (#profit-loss)")]
+NEED_STRICT = NEED_PAGE + [("bs", None, "balance sheet table (#balance-sheet)"), ("q", None, "quarterly results table (#quarters)"), ("cf", None, "cash flow table (#cash-flow)"), ("ratios", None, "ratios table (#ratios)"),
                            ("sh", "Promoters", "shareholding table (#shareholding)"), ("cls", None, "sector / industry links (#peers)")]
 
 
@@ -253,7 +261,7 @@ def run_checks(log=print, client=None):
             soup, got = None, f"{type(e).__name__}"
         if soup is None:
             bad.append(f"{sym}: page not loaded")
-            continue
+            break                                   # the site (or this computer's connection) is down: asking for the others only piles up failures
         miss = screener_missing(core.parse_screener(soup, got), strict=True)
         if miss:
             bad.append(f"{sym}: missing " + ", ".join(miss))
@@ -302,10 +310,10 @@ def run_checks(log=print, client=None):
     for src, (good, note) in out.items():
         checked(src, good, note)
         if good:
-            ok(src)
+            ok(src, full=True)
         else:
-            fail(src, "layout" if src == "screener" and "missing" in note else "empty" if "only" in note or "no " in note else "network",
-                 note, "daily check", force=True)
+            kind = "layout" if src == "screener" and "missing" in note else "empty" if "only" in note or "no " in note else "network"
+            fail(src, kind, note, "daily check", force=kind != "network")     # a single network failure (computer just woke up) is not an alert
     return out
 
 

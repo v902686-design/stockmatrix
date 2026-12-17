@@ -68,7 +68,8 @@ def test_screener_missing_names_the_parts():
     assert sh.screener_missing(good) == [] and sh.screener_missing(good, strict=True) == []
     bad = dict(good, bs={}, top={"Something": [1]})
     miss = sh.screener_missing(bad)
-    assert any("balance sheet" in m for m in miss) and any("top-ratios" in m for m in miss)
+    assert any("top-ratios" in m for m in miss) and not any("balance sheet" in m for m in miss)      # some companies have no balance sheet table
+    assert any("balance sheet" in m for m in sh.screener_missing(bad, strict=True))
 
 
 class _R:
@@ -238,3 +239,49 @@ def test_daily_check_skips_screener_while_paused(cache, monkeypatch):
     monkeypatch.setattr(core, "fetch_yahoo", lambda *a, **k: ([1] * 200, {}))
     out = sh.run_checks(log=lambda *a: None)
     assert "screener" not in out and "screener_pe" not in out and out["yahoo"][0]
+
+
+def test_empty_pe_series_is_a_company_fact_not_a_layout_change(cache, monkeypatch):
+    empty = {"datasets": [{"metric": "EPS", "values": []}, {"metric": "Price to Earning", "values": []}, {"metric": "Median PE", "values": None}]}
+    monkeypatch.setattr(core.requests, "get", lambda url, **k: _J(200, empty))
+    assert core.fetch_pe_history(_page("150", "150"), "consolidated", fresh=True) is None
+    s = {x["id"]: x for x in sh.status()}["screener_pe"]
+    assert s["last_kind"] is None and s["last_ok"] and not _data_tickets(cache)
+    monkeypatch.setattr(core.requests, "get", lambda url, **k: _J(200, {"datasets": [{"metric": "EPS", "values": []}]}))
+    assert core.fetch_pe_history(_page("151", "151"), "consolidated", fresh=True) is None
+    assert {x["id"]: x for x in sh.status()}["screener_pe"]["last_kind"] == "layout"      # the series itself is gone: that is a change
+
+
+def test_a_page_without_quarters_is_not_a_layout_change_but_the_daily_check_still_needs_it():
+    p = {"top": {"Market Cap": [1.0]}, "pl": {"Sales": [1.0]}, "bs": {}, "q": {}}
+    assert sh.screener_missing(p) == []
+    assert any("#quarters" in m for m in sh.screener_missing(p, strict=True))
+
+
+def test_old_layout_failures_do_not_keep_a_source_failing_and_recovery_resolves_every_ticket(cache):
+    sh.fail("upstox", "layout", "reply could not be read", "X", now=1000)
+    sh.fail("upstox", "layout", "reply could not be read", "Y", now=1001)             # alert 1 (layout)
+    sh.fail("upstox", "network", "ConnectionError", "daily check", now=100000, force=True)  # alert 2 (network), a day later
+    assert len([t for t in _data_tickets(cache) if t["status"] == "open"]) == 2
+    sh.ok("upstox", now=100010)                                                      # the layout failures are far older than WINDOW
+    assert sh.status()[2]["status"] == "ok" and cache.sent[-1][0].startswith("Recovered")
+    assert all(t["status"] == "resolved" for t in _data_tickets(cache))
+
+
+def test_a_passing_daily_check_clears_layout_failures(cache):
+    sh.fail("screener", "layout", "Missing: x", "A", now=1000)
+    sh.fail("screener", "layout", "Missing: x", "B", now=1001)
+    sh.ok("screener", now=1002)                                                      # one good page: still failing
+    assert {x["id"]: x for x in sh.status()}["screener"]["status"] == "failing"
+    sh.ok("screener", now=1003, full=True)
+    assert {x["id"]: x for x in sh.status()}["screener"]["status"] == "ok"
+
+
+def test_one_network_failure_in_the_daily_check_is_not_an_alert(cache, monkeypatch):
+    def boom(*a, **k):
+        raise requests.ConnectionError("offline")
+    monkeypatch.setattr(core.requests, "get", boom)
+    monkeypatch.setattr(core.time, "sleep", lambda s: None)
+    monkeypatch.setattr(core, "fetch_yahoo", lambda *a, **k: ([1] * 200, {}))
+    out = sh.run_checks(log=lambda *a: None)
+    assert out["screener"][0] is False and not cache.sent and not _data_tickets(cache)

@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Disclaimer, ROUTE_OF, Shell } from "./components/Layout";
 import { Loading, Notice } from "./components/ui";
 import { Account } from "./pages/Account";
@@ -23,6 +24,7 @@ function Gate({ tab, children }: { tab: string; children: ReactNode }) {
 
 export function App() {
   const { me, loading, error } = useAuth();
+  const { pathname } = useLocation();
   if (loading) return <div className="center-page"><Loading rows={3} /></div>;
   if (error) return <div className="center-page"><Notice tone="bad">{error} Check that the API is running, then reload.</Notice></div>;
   if (!me) return <Landing />;
@@ -30,7 +32,7 @@ export function App() {
   const first = ROUTE_OF[me.nav[0]] ?? "/market";
   return (
     <Shell>
-      <Suspense fallback={<Loading />}>
+      <ErrorBoundary resetKey={pathname}><Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Navigate to={me.nav.includes("Market") ? "/market" : first} replace />} />
           <Route path="/market" element={<Gate tab="Market"><MarketPage /></Gate>} />
@@ -45,7 +47,7 @@ export function App() {
           <Route path="/account" element={<Account />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Suspense>
+      </Suspense></ErrorBoundary>
     </Shell>
   );
 }

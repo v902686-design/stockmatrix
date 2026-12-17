@@ -10,9 +10,9 @@ import type { Any, Market } from "../types";
 
 const TIERS = [{ id: "large", label: "Large cap" }, { id: "mid", label: "Mid cap" }, { id: "small", label: "Small cap" }] as const;
 type Tier = (typeof TIERS)[number]["id"];
-const SCREEN_NAME: Record<string, string> = { golden_cross: "Trend Setters", momentum: "Breakout Watch", structure: "Staircase Climbers", trader: "Chart Setups", trader_warn: "Weakness Signals", smc: "Smart-Money Setups", reclaim: "Comeback Trail", reversal: "First Light", garp: "Sweet Spot", checklist: "All 5 Yes" };
+const SCREEN_NAME: Record<string, string> = { golden_cross: "Trend Setters", momentum: "Breakout Watch", structure: "Staircase Climbers", trader: "Chart Setups", trader_warn: "Weakness Signals", smc: "Smart-Money Setups", volume: "Volume Gainers", reclaim: "Comeback Trail", reversal: "First Light", garp: "Sweet Spot", checklist: "All 5 Yes" };
 /** Each group of screens has its own colour and symbol so the three groups (and the list that is open) are easy to tell apart. */
-const GROUP_LOOK: Record<string, { key: string; icon: string }> = { golden_cross: { key: "trend", icon: "↗" }, momentum: { key: "trend", icon: "↗" }, structure: { key: "trend", icon: "↗" }, trader: { key: "trend", icon: "⚡" }, trader_warn: { key: "back", icon: "⚠" }, smc: { key: "trend", icon: "◈" }, reclaim: { key: "back", icon: "↺" }, reversal: { key: "back", icon: "↺" }, garp: { key: "value", icon: "◆" }, checklist: { key: "value", icon: "✓" } };
+const GROUP_LOOK: Record<string, { key: string; icon: string }> = { golden_cross: { key: "trend", icon: "↗" }, momentum: { key: "trend", icon: "↗" }, structure: { key: "trend", icon: "↗" }, trader: { key: "trend", icon: "⚡" }, trader_warn: { key: "back", icon: "⚠" }, smc: { key: "trend", icon: "◈" }, volume: { key: "trend", icon: "▲" }, reclaim: { key: "back", icon: "↺" }, reversal: { key: "back", icon: "↺" }, garp: { key: "value", icon: "◆" }, checklist: { key: "value", icon: "✓" } };
 
 function IndexTiles({ m }: { m: Market }) {
   if (!m.indices.length) return null;
@@ -84,7 +84,7 @@ const smcRow = (r: Row): React.ReactNode => <><SymbolCell r={r} />
 </>;
 const smcHead = (r0?: Row) => ["Stock", "Setup", "Zone", "Volume", ...(r0 && r0.stop != null ? ["Stop and targets"] : []), ...(r0 && r0.conviction != null ? ["Score"] : [])];
 
-const TIERED: Record<string, { head: string[]; row: (r: Row) => React.ReactNode; blurb: string; foot: string }> = {
+const TIERED: Record<string, { head: string[]; row: (r: Row) => React.ReactNode; blurb: string; foot: string | ((d: Any) => string) }> = {
   golden_cross: {
     blurb: "The 50-day average has crossed above the 200-day, with the trend, volume and liquidity to back it up. Best 10 in each size group.",
     head: ["Stock", "Company", "Price", "Crossover", "Volume", "Momentum", "Invalidation", "Score"],
@@ -128,6 +128,16 @@ const TIERED: Record<string, { head: string[]; row: (r: Row) => React.ReactNode;
     head: [], row: smcRow,
     foot: "Swings are 3-bar pivots at least 1 ATR apart. Break of structure: the first close beyond the last swing high (low for bearish) in the last 10 sessions. Liquidity sweep: a wick through the last swing low by 0.1 ATR or more that closed back inside. Order block: the last down candle (up candle for bearish) before the push that made the break. Price gap: three candles where the first high is below the third low by 0.5 ATR or more, until price trades back through it. Listed when price is in the zone or at most 4 ATR above it; the stop is beyond the zone and the sweep less half an ATR, within 10% of price. These are rule-based reads of the chart, not predictions.",
   },
+  volume: {
+    blurb: "Stocks that closed higher on the last session with volume well above their recent average. Volume alone does not say who is buying or why, so check the news and the chart too. Best 15 in each size group.",
+    head: ["Stock", "Volume", "Price", "Trend", "Momentum", "Score"],
+    row: (r) => <><SymbolCell r={r} />
+      <td><b>{r.vol_x == null ? "n/a" : `${r.vol_x.toFixed(1)}x average`}</b>{r.turnover_cr != null && <Sub>Rs {r.turnover_cr.toLocaleString("en-IN")} Cr traded</Sub>}{r.prior_up_days > 0 && <Sub>{r.prior_up_days} of the 5 days before above average</Sub>}</td>
+      <td>{money(r.price)}<div className={`small ${moveTone(r.chg_pct)}`}>{signed(r.chg_pct, 1)} on the day</div></td>
+      <td>{r.above50 ? "Above" : "Below"} 50-day<Sub>{r.above200 == null ? "200-day n/a" : r.above200 ? "Above 200-day" : "Below 200-day"}</Sub>{r.from_high != null && <Sub>{Math.abs(r.from_high).toFixed(1)}% below the 52-week high</Sub>}</td>
+      <td>{r.rsi == null ? "n/a" : `RSI ${Math.round(r.rsi)}`}{r.flags?.[0] && <Sub>{r.flags[0]}</Sub>}</td><ScoreCell r={r} /></>,
+    foot: (d) => `Needs the last session's volume at least ${d.params?.vol_min ?? 2}x the average of the ${d.params?.avg_days ?? 20} sessions before it, a close at least ${d.params?.chg_min ?? 1}% above the previous close, and the traded-value floor of the other lists. The score favours a bigger volume multiple, a close near the day's high, price above its 50-day and 200-day averages, nearness to the 52-week high and RSI that is not overheated.${d.session ? ` Session of ${d.session}.` : ""}`,
+  },
   reclaim: {
     blurb: "Stocks that spent time below their 200-day average and have climbed back above it.",
     head: ["Stock", "Stage", "200-day and golden cross", "Volume", "Momentum", "Invalidation", "Score"],
@@ -146,12 +156,13 @@ const TIERED: Record<string, { head: string[]; row: (r: Row) => React.ReactNode;
   },
 };
 
-function TieredScreen({ id, data }: { id: string; data: Any }) {
+export function TieredScreen({ id, data }: { id: string; data: Any }) {
   const spec = TIERED[id];
   const [side, setSide] = useRemembered<string>("smc_side", "bull");
   const tiers = (id === "smc" && side === "bear" ? data.warn : data.tiers) ?? {};
   const [tier, setTier] = useRemembered<Tier>(`tier_${id}`, "large");
   const rows: Row[] = tiers[tier] ?? [];
+  if (!spec) return <Notice tone="info">This list is new and this page cannot show it yet. Reload the page, or choose another list above.</Notice>;      // the API can offer a list before the web app knows it
   return (
     <Card title={SCREEN_NAME[id]} sub={spec.blurb} look={GROUP_LOOK[id]?.key}>
       {id === "smc" && <div style={{ marginBottom: 10 }}><Pills label="Direction" value={side} onChange={setSide} items={[{ id: "bull", label: "Bullish" }, { id: "bear", label: "Bearish (warnings)" }]} /></div>}
@@ -165,7 +176,7 @@ function TieredScreen({ id, data }: { id: string; data: Any }) {
             <div key={r.symbol} style={{ marginTop: 10 }}><div className="sub"><b>{r.symbol}</b> · {r.pattern} · {r.score10?.toFixed(1)}/10</div>
               <ul style={{ margin: "2px 0 0 18px", fontSize: ".88rem" }}><li><b>Base structure.</b> {r.breakdown.base}</li><li><b>Breakout.</b> {r.breakdown.valid}</li><li><b>Targets.</b> {r.breakdown.targets}</li><li><b>Risk.</b> {r.breakdown.risk}</li></ul></div>))}
         </div>)}
-      <div className="sub" style={{ marginTop: 12 }}>{spec.foot} Scanned {data.scanned} companies after the last close. Click a symbol to research it.</div>
+      <div className="sub" style={{ marginTop: 12 }}>{typeof spec.foot === "function" ? spec.foot(data) : spec.foot} Scanned {data.scanned} companies after the last close. Click a symbol to research it.</div>
       <ScoreLegend />
     </Card>
   );
@@ -286,7 +297,7 @@ function Screens() {
 export function MarketPage() {
   const { vis } = useAuth();
   const [view, setView] = useRemembered<"Overview" | "Screens">("mk_view", "Overview");
-  const hasScreens = ["golden_cross", "momentum", "structure", "trader", "trader_warn", "smc", "reclaim", "reversal", "garp", "checklist"].some((s) => vis(`market.${s}`));
+  const hasScreens = ["golden_cross", "momentum", "structure", "trader", "trader_warn", "smc", "volume", "reclaim", "reversal", "garp", "checklist"].some((s) => vis(`market.${s}`));
   const mk = useLoad(() => api.get<{ market: Market | null; message: string | null }>("/market"), []);
   const m = mk.data?.market;
   const [refreshing, setRefreshing] = useState(false);

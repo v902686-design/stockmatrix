@@ -100,6 +100,11 @@ def install(token=None, client=None):
             _set_reason(ticker, e)
             sourcehealth.fail("upstox", "blocked" if isinstance(e, RateLimited) or "401" in str(e) or "403" in str(e) else "network", str(e)[:200], ticker)
             return None
+        except OSError as e:              # local problem (TLS certificate bundle, sockets): not a change on Upstox's side
+            _bump("fallback", f"{type(e).__name__}: {e}")
+            _set_reason(ticker, f"{type(e).__name__}: {e}")
+            sourcehealth.fail("upstox", "network", f"{type(e).__name__}: {e}"[:200], ticker)
+            return None
         except Exception as e:            # never let a provider bug break the analysis
             _bump("fallback", f"{type(e).__name__}: {e}")
             _set_reason(ticker, f"{type(e).__name__}: {e}")
